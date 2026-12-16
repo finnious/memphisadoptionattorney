@@ -1,0 +1,55 @@
+@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/inter';
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Fraunces Variable', ui-serif, Georgia, serif;
+
+  --color-cream: #faf6ef;
+  --color-sand: #f1e8da;
+  --color-ink: #17324a;
+  --color-ink-soft: #3d5468;
+  --color-brand: #256a92;
+  --color-brand-dark: #1b5072;
+  --color-sky: #7fb8d6;
+  --color-clay: #b5552f;
+  --color-clay-dark: #93421f;
+  --color-peach: #e8a87c;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-cream text-ink-soft font-sans antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-serif text-ink;
+    font-optical-sizing: auto;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand;
+  }
+}
+
+@utility container-x {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold tracking-wide transition-colors;
+}
+@utility btn-primary {
+  @apply btn bg-clay text-white hover:bg-clay-dark;
+}
+@utility btn-ghost {
+  @apply btn border border-ink/20 text-ink hover:border-ink/40 hover:bg-white;
+}
+@utility eyebrow {
+  @apply text-xs font-semibold tracking-[0.18em] text-brand uppercase;
+}
+@utility prose-firm {
+  @apply prose prose-lg max-w-none prose-headings:font-serif prose-headings:text-ink prose-headings:font-semibold prose-p:text-ink-soft prose-li:text-ink-soft prose-a:text-brand prose-strong:text-ink;
+}

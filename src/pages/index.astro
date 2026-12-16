@@ -1,0 +1,171 @@
+---
+import Base from '../layouts/Base.astro';
+import AttorneyCard from '../components/AttorneyCard.astro';
+import ContactSection from '../components/ContactSection.astro';
+import FaqList from '../components/FaqList.astro';
+import { site } from '../data/site';
+import { faqs } from '../data/faqs';
+
+const paths = [
+  {
+    title: 'Relative Adoption',
+    body: 'Grandparents, aunts, uncles, and stepparents can acquire full parental rights — often with a streamlined process.',
+    href: '/adoption/',
+  },
+  {
+    title: 'Stepparent Adoption',
+    body: 'Formalize the bond you already share with your stepchild. Home studies and waiting periods can usually be waived.',
+    href: '/stepparent-adoption/',
+  },
+  {
+    title: 'Foster, Agency & Private',
+    body: 'Adopt a child from foster care, through a licensed agency (domestic or international), or privately.',
+    href: '/adoption/',
+  },
+  {
+    title: 'Termination of Parental Rights',
+    body: 'When a birth parent will not cooperate, we can petition the court to terminate their parental rights.',
+    href: '/termination-of-parental/',
+  },
+];
+---
+<Base
+  title="Memphis Adoption Attorney | Call (901) 480-4156 for an Adoption Lawyer"
+  description="Memphis Adoption Attorney. Call our Memphis TN adoption attorneys at (901) 480-4156 for legal help with agency, private, and stepparent adoptions in Shelby County."
+>
+  <!-- Hero -->
+  <section class="relative overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-br from-sand via-cream to-cream"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute -top-40 right-0 h-[32rem] w-[32rem] rounded-full bg-sky/25 blur-3xl"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute bottom-0 -left-20 h-80 w-80 rounded-full bg-peach/25 blur-3xl"></div>
+    <div class="container-x relative grid items-center gap-14 py-16 sm:py-24 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <p class="eyebrow">Douglass &amp; Runger, Attorneys at Law</p>
+        <h1 class="mt-4 text-5xl leading-[1.05] font-semibold sm:text-6xl">
+          Memphis Adoption <span class="text-brand italic">Lawyers</span>
+        </h1>
+        <p class="mt-6 max-w-xl text-xl leading-relaxed">
+          Attorneys in Shelby County for individuals and families seeking to adopt.
+        </p>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <a href={site.phoneHref} class="btn-primary px-7 py-4 text-base">Call {site.phone}</a>
+          <a href="#contact-form" class="btn-ghost px-7 py-4 text-base">Request a free consultation</a>
+        </div>
+        <ul class="mt-10 grid max-w-xl gap-3 text-sm sm:grid-cols-3">
+          {['Personal & professional adoption experience', 'Every stage of the process', 'Memphis, Bartlett & Shelby County'].map((t) => (
+            <li class="flex items-start gap-2">
+              <svg class="mt-0.5 h-4 w-4 shrink-0 text-brand" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.6l7.3-7.3a1 1 0 0 1 1.4 0z" clip-rule="evenodd"/></svg>
+              {t}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="lg:col-span-5">
+        <div class="mx-auto max-w-md">
+          <svg viewBox="0 0 400 360" class="mx-auto w-4/5 sm:w-full" role="img" aria-label="Illustration of a family holding hands">
+            <circle cx="200" cy="180" r="170" fill="#f1e8da" />
+            <circle cx="200" cy="180" r="128" fill="#faf6ef" />
+            <g stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="14">
+              <circle cx="130" cy="118" r="26" fill="#e8a87c" stroke="none" />
+              <circle cx="270" cy="118" r="26" fill="#7fb8d6" stroke="none" />
+              <circle cx="200" cy="178" r="19" fill="#256a92" stroke="none" />
+              <path d="M130 158v84M270 158v84" stroke="#17324a" />
+              <path d="M200 210v46" stroke="#17324a" />
+              <path d="M130 186c24 12 46 20 70 20s46-8 70-20" stroke="#b5552f" />
+              <path d="M112 290l18-48 18 48M252 290l18-48 18 48M186 290l14-34 14 34" stroke="#17324a" />
+            </g>
+          </svg>
+          <div class="relative -mt-8 shadow-xl shadow-ink/5"><AttorneyCard /></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Welcome -->
+  <section class="py-20 sm:py-28">
+    <div class="container-x grid gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <p class="eyebrow">Welcome</p>
+        <h2 class="mt-3 text-3xl leading-tight font-semibold sm:text-4xl">The online home of Memphis Adoption Attorneys</h2>
+      </div>
+      <div class="prose-firm lg:col-span-8">
+        <p>If you are considering the possibility of adding to your family through the process of adoption, you need a qualified reliable legal professional at your side to help you identify and address any potential concerns that may arise.</p>
+        <p>The decision to adopt a child is one that is usually made on the basis of familial love and the desire to provide a child in need with a safe, stable home. Unfortunately, you may encounter procedural challenges and obstacles that require the guidance of a skilled adoption lawyer. At the Memphis law firm of Douglass &amp; Runger, Attorneys at Law, we have both personal and professional experience with all types of adoptions, and we are equipped to help you and your family at every stage of the process.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Paths -->
+  <section class="bg-white py-20 sm:py-28">
+    <div class="container-x">
+      <div class="max-w-2xl">
+        <p class="eyebrow">How we help</p>
+        <h2 class="mt-3 text-3xl font-semibold sm:text-4xl">Every path to adoption in Tennessee</h2>
+      </div>
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {paths.map((p, i) => (
+          <a href={p.href} class="group flex flex-col rounded-2xl border border-ink/10 bg-cream p-7 transition hover:-translate-y-1 hover:border-brand/40 hover:shadow-lg">
+            <span class="font-serif text-sm text-clay">0{i + 1}</span>
+            <h3 class="mt-3 text-xl font-semibold">{p.title}</h3>
+            <p class="mt-3 flex-1 text-sm leading-relaxed">{p.body}</p>
+            <span class="mt-6 text-sm font-semibold text-brand group-hover:underline">Learn more →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Types of TN adoptions -->
+  <section class="py-20 sm:py-28">
+    <div class="container-x grid gap-12 lg:grid-cols-2">
+      <div class="prose-firm [&>h2:first-child]:mt-0">
+        <h2>Types of Tennessee Adoptions</h2>
+        <p>Relative adoptions are the most common type of adoption across the United States, including here in Tennessee. In a relative adoption, a person or couple who is related to the child in question acquires full parental rights regarding the child. Such relatives may include grandparents, aunts, uncles, and stepparents. Tennessee adoption laws allow the process of a relative adoption to be more streamlined than an adoption of an unrelated child. Considerations such as a waiting period and home studies can often be waived to facilitate more efficient proceedings.</p>
+        <p>There are several other avenues for adoption in Tennessee as well. You could potentially adopt a child who is currently in the state’s foster care system, or you could pursue adoption through one of many licensed adoption agencies throughout the state. Adoption agencies can connect prospective adoptive parents with children in need—both domestically and internationally. Foreign adoptions are especially complex, and it is important to work closely with a lawyer from Douglass &amp; Runger, Attorneys at Law to ensure that your best interests and those of the child are fully protected.</p>
+      </div>
+      <div class="prose-firm rounded-3xl bg-sand [&>h2:first-child]:mt-0 p-8 sm:p-10">
+        <h2>How Can an Adoption Lawyer Help?</h2>
+        <p>At Douglass &amp; Runger, Attorneys at Law, we know that the decision to adopt is one that is very personal and emotional. We also realize that there are a large number of legal considerations that must be addressed as well. An adoption creates a legal parent-child relationship between the adoptive parents and the child in question, and that relationship is permanent.</p>
+        <p>The adoptive parents assume all of the rights and responsibilities associated with legal parentage, and the child gains not only a loving family but also long-term legacy and inheritance rights and a number of other potential benefits. With so much at stake, it is crucial to choose an attorney with the knowledge and experience to help you make the best possible decisions. <strong>Let us put our proven approach to work for you.</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stepparent + TPR -->
+  <section class="bg-white py-20 sm:py-28">
+    <div class="container-x grid gap-8 lg:grid-cols-2">
+      <article class="rounded-3xl border border-ink/10 p-8 sm:p-10">
+        <p class="eyebrow">Stepparent Adoptions</p>
+        <div class="prose-firm mt-4">
+          <p>If your spouse has a child from a previous relationship, you understand the challenges of being a stepparent. You probably realize, however, that among those challenges, there are often many opportunities to be a loving and supportive parent to your stepchild. It is not uncommon for stepparents like yourself to form extremely close bonds with their stepchildren, even without a biological connection. Depending on the situation, a stepparent may wish to formalize the relationship with his or her stepchild through a stepparent adoption, and an experienced lawyer from Douglass &amp; Runger, Attorneys at Law can help.</p>
+          <p>Under Tennessee law, a stepparent adoption is a type of relative adoption, which means the process can be faster and more efficient than a traditional adoption might be. In most cases, a home study is not required, as the court presumes that there is already a healthy relationship between the stepparent and the child. The six-month waiting period for finalization can also be waived for most stepparent adoptions.</p>
+          <p>A stepparent adoption can be completed quite easily, in most cases, if the child does not already have a second legal parent. If the child does have a second legal parent, however, that parent must consent to the adoption and relinquish his or her parental rights. If the other parent is not active or interested in the child, you can petition the court to have the other parent’s rights involuntarily terminated by the court.</p>
+        </div>
+        <a href="/stepparent-adoption/" class="mt-6 inline-block text-sm font-semibold text-brand hover:underline">Stepparent adoption in detail →</a>
+      </article>
+      <article class="rounded-3xl border border-ink/10 p-8 sm:p-10">
+        <p class="eyebrow">Termination of Parental Rights</p>
+        <div class="prose-firm mt-4">
+          <p>In the state of Tennessee, as in the rest of the country, a person cannot have more than two legal parents. For the purposes of adoption, this means that one or both of a child’s biological parents must give up their parental rights in order for the adoption to be completed. At Douglass &amp; Runger, Attorneys at Law, we understand the challenges associated with getting a parent to relinquish his or her parental rights, and we have tools and resources to help you with your case.</p>
+          <p>Many adoption cases involve birth parents who have made the difficult decision to place their children for adoption. By doing so, such parents voluntarily give up their rights regarding their children. In some cases, however, a birth parent might refuse to relinquish his or her rights. If you are trying to adopt a child and the child’s biological parent is refusing to cooperate, you could petition the court to terminate the parent’s parental rights.</p>
+          <p>Common grounds for the involuntary termination of parental rights include abandonment of the child, failing to comply with custody or support orders, serious incidents of child abuse, untreated substance abuse, and the lack of mental capacity to properly care for a child. Our experienced adoption lawyers can help you determine if seeking the termination of parental rights is the best course of action for your situation.</p>
+        </div>
+        <a href="/termination-of-parental/" class="mt-6 inline-block text-sm font-semibold text-brand hover:underline">Termination of parental rights in detail →</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- FAQ teaser -->
+  <section class="py-20 sm:py-28">
+    <div class="container-x grid gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <p class="eyebrow">Adoption FAQs</p>
+        <h2 class="mt-3 text-3xl font-semibold sm:text-4xl">Common questions</h2>
+        <a href="/faqs/" class="btn-ghost mt-8">See all FAQs</a>
+      </div>
+      <div class="lg:col-span-8"><FaqList items={faqs.slice(1, 5)} /></div>
+    </div>
+  </section>
+
+  <ContactSection />
+</Base>

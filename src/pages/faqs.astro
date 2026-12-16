@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Sidebar from '../components/Sidebar.astro';
+import FaqList from '../components/FaqList.astro';
+import ContactSection from '../components/ContactSection.astro';
+import { faqs, faqSchema } from '../data/faqs';
+---
+<Base
+  title="Adoption FAQs | Memphis Adoption Attorneys"
+  description="Answers to common Tennessee adoption questions: home studies, who can adopt, how long adoption takes, cost, termination of parental rights, foreign and stepparent adoption."
+  schema={[faqSchema]}
+>
+  <PageHero crumb="FAQs" eyebrow="Memphis Adoption Attorneys" title="Adoption FAQs" />
+  <section class="py-16 sm:py-24">
+    <div class="container-x grid gap-14 lg:grid-cols-12">
+      <div class="lg:col-span-8"><FaqList items={faqs} /></div>
+      <div class="lg:col-span-4"><Sidebar /></div>
+    </div>
+  </section>
+  <ContactSection />
+</Base>

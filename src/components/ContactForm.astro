@@ -1,0 +1,61 @@
+---
+import { site } from '../data/site';
+const id = 'contact-form';
+---
+<form id={id} class="contact-form scroll-mt-32 space-y-4" action="/api/contact" method="post" novalidate>
+  <div class="grid gap-4 sm:grid-cols-2">
+    <label class="block">
+      <span class="text-sm font-medium text-ink">Name</span>
+      <input name="name" autocomplete="name" required class="mt-1 w-full rounded-lg border border-ink/15 bg-white px-4 py-3 focus:border-brand focus:outline-none" />
+    </label>
+    <label class="block">
+      <span class="text-sm font-medium text-ink">Phone <span class="font-normal text-ink-soft">(optional)</span></span>
+      <input name="phone" type="tel" autocomplete="tel" class="mt-1 w-full rounded-lg border border-ink/15 bg-white px-4 py-3 focus:border-brand focus:outline-none" />
+    </label>
+  </div>
+  <label class="block">
+    <span class="text-sm font-medium text-ink">Email <span class="text-clay">*</span></span>
+    <input name="email" type="email" autocomplete="email" required class="mt-1 w-full rounded-lg border border-ink/15 bg-white px-4 py-3 focus:border-brand focus:outline-none" />
+  </label>
+  <label class="block">
+    <span class="text-sm font-medium text-ink">How can we help?</span>
+    <textarea name="message" rows="5" class="mt-1 w-full rounded-lg border border-ink/15 bg-white px-4 py-3 focus:border-brand focus:outline-none"></textarea>
+  </label>
+  <!-- honeypot -->
+  <div class="hidden" aria-hidden="true"><label>Company <input name="company" tabindex="-1" autocomplete="off" /></label></div>
+  <p class="text-xs leading-relaxed">
+    Please don't include confidential details. Submitting this form does not create an attorney-client relationship.
+  </p>
+  <button type="submit" class="btn-primary w-full sm:w-auto">Send message</button>
+  <p class="form-status text-sm" role="status" aria-live="polite"></p>
+</form>
+<script define:vars={{ phone: site.phone }}>
+  document.querySelectorAll('.contact-form').forEach((form) => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = form.querySelector('.form-status');
+      const btn = form.querySelector('button[type=submit]');
+      if (!form.email.value || !form.email.checkValidity()) {
+        status.textContent = 'Please enter a valid email address.';
+        status.className = 'form-status text-sm text-clay';
+        form.email.focus();
+        return;
+      }
+      btn.disabled = true;
+      status.textContent = 'Sending…';
+      status.className = 'form-status text-sm';
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+        if (!res.ok) throw new Error();
+        form.reset();
+        status.textContent = 'Thank you — we received your message and will be in touch soon.';
+        status.className = 'form-status text-sm text-brand';
+      } catch {
+        status.textContent = `Sorry, your message didn't go through. Please call us at ${phone}.`;
+        status.className = 'form-status text-sm text-clay';
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  });
+</script>

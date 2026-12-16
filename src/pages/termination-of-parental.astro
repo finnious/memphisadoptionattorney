@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Sidebar from '../components/Sidebar.astro';
+import ContactSection from '../components/ContactSection.astro';
+
+const grounds = [
+  'Abandonment of the child, which is defined as the failure to visit, financially support, or show interest in the child in the months prior to the filing',
+  'Failure to comply with a previously established permanency plan',
+  'Failure to change behaviors after a child was removed from the home due to neglect or abuse',
+  'Commission of severe child abuse',
+  'Certain criminal convictions and periods of being incarcerated',
+  'Inability or unwillingness to care for or supervise the child',
+];
+---
+<Base
+  title="Termination of Parental Rights | Memphis Adoption Attorneys"
+  description="Termination of parental rights attorneys in Memphis. Voluntary relinquishment, surrender, waiver of interest, and involuntary termination in Shelby County, TN. Call (901) 480-4156."
+>
+  <PageHero
+    crumb="Termination of Parental Rights"
+    eyebrow="Tennessee Adoption Attorneys"
+    title="Termination of parental rights attorneys in Memphis"
+  />
+  <section class="py-16 sm:py-24">
+    <div class="container-x grid gap-14 lg:grid-cols-12">
+      <article class="prose-firm lg:col-span-8">
+        <p class="lead">For many families, adopting a child is a powerful, fulfilling experience that allows them to provide a loving, safe environment for a child in need. The process of adoption, however, is not always easy, and there are often many considerations that must be addressed along the way. Among these is the reality that in order for an adoption to take place, one or both of the child’s legal parents must voluntarily relinquish their parental rights or have their rights terminated by a court order.</p>
+        <p>At the Memphis law firm of Douglass &amp; Runger, Attorneys at Law, we understand that terminating a parent’s parental rights is a sensitive undertaking. In many adoption cases, it is the most difficult part of the entire proceeding. If you are looking to adopt a child in Tennessee, our lawyers can help you show that the adoption will be in the child’s best interests.</p>
+
+        <h2>Voluntary Relinquishment of Parental Rights</h2>
+        <p>According to Tennessee adoptions laws, there are several ways that a biological parent can give up his or her parental rights prior to an adoption.</p>
+        <ol class="not-prose my-8 space-y-4">
+          {[
+            ['Direct consent', 'On the fourth day after the child’s birth, the child’s mother and father (or putative father) can appear before the court to relinquish their parental rights. An appearance might not be necessary for a stepparent adoption or other related adoptions.'],
+            ['Surrender through DCS', 'The child’s biological parents could also surrender their parental rights through the Tennessee Department of Children’s Services. Parents must usually wait at least three days after the child’s birth to surrender their parental rights, at which point, guardianship of the child is then given to the state, a licensed adoption agency, or the prospective adoptive parents.'],
+            ['Waiver of interest', 'A waiver of interest can be completed by a possible father who is not the child’s legal father nor is he listed on the birth certificate. A waiver of interest can be signed at any time, including prior to birth. This option may be utilized in conjunction with a surrender or consent by the mother so that the adoption can continue.'],
+          ].map(([t, d], i) => (
+            <li class="flex gap-5 rounded-2xl border border-ink/10 bg-white p-6">
+              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-ink font-serif text-cream">{i + 1}</span>
+              <div>
+                <h3 class="font-serif text-lg font-semibold text-ink">{t}</h3>
+                <p class="mt-2 leading-relaxed">{d}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <h2>Involuntary Termination of Parental Rights in Shelby County</h2>
+        <p>A parent’s parental rights can also be terminated involuntarily by a court order. The process of terminating parental rights can be time-consuming, expensive, and stressful, but it is often a necessary step in facilitating an adoption. Under Tennessee law, a court may terminate a person’s parental rights due to:</p>
+        <ul>
+          {grounds.map((g) => <li>{g}</li>)}
+        </ul>
+        <p>In many cases, the petitioning party is the prospective adoptive parents, which means that they are responsible for proving their case. If the court decides to terminate the parent’s rights, the child will usually be placed under the care of the Department of Children’s Services or a licensed placement agency while the adoption is pending.</p>
+      </article>
+      <div class="lg:col-span-4"><Sidebar /></div>
+    </div>
+  </section>
+  <ContactSection />
+</Base>

@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "memphisadoptionattorney",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    "CONTACT_TO": "help@douglassrunger.com",
+    "CONTACT_FROM": "Memphis Adoption Attorneys <website@memphisadoptionattorney.com>"
+  }
+  // Secret (set with `npx wrangler secret put RESEND_API_KEY`): RESEND_API_KEY
+}

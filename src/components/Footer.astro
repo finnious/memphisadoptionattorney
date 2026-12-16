@@ -1,0 +1,38 @@
+---
+import Logo from './Logo.astro';
+import { site, nav } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="bg-ink text-cream/80">
+  <div class="container-x grid gap-12 py-16 md:grid-cols-12">
+    <div class="md:col-span-5">
+      <Logo light />
+      <p class="mt-5 max-w-sm text-sm leading-relaxed">
+        {site.firm}. Personal and professional experience with all types of adoptions in Memphis, Bartlett, and throughout Shelby County.
+      </p>
+      <a href={site.phoneHref} class="mt-6 inline-block font-serif text-2xl text-white hover:text-peach">{site.phone}</a>
+    </div>
+    <div class="md:col-span-3">
+      <h2 class="font-sans text-xs font-semibold tracking-[0.18em] text-sky uppercase">Practice</h2>
+      <ul class="mt-4 space-y-2 text-sm">
+        {nav.map((n) => <li><a class="hover:text-white" href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </div>
+    <div class="md:col-span-4">
+      <h2 class="font-sans text-xs font-semibold tracking-[0.18em] text-sky uppercase">Visit</h2>
+      <address class="mt-4 text-sm not-italic leading-relaxed">
+        <a class="hover:text-white" href={site.mapsUrl}>{site.address.street}<br />{site.address.city}, {site.address.state} {site.address.zip}</a><br />
+        <a class="hover:text-white" href={`mailto:${site.email}`}>{site.email}</a>
+      </address>
+      <p class="mt-4 text-sm">Mon–Fri 9:00 am–5:00 pm · Sat 9:00 am–1:00 pm</p>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="container-x space-y-4 py-8 text-xs leading-relaxed text-cream/60">
+      <p>
+        Douglass &amp; Runger is an association of attorneys, not a partnership. Douglass &amp; Runger serves clients in the greater Memphis area, including Arlington, Bartlett, Collierville, Cordova, Germantown, Lakeland, in addition to the surrounding counties, including, but not limited to, Chester County, Fayette County, Hardin County, Hardeman County, Lauderdale County, Madison County and Tipton County Tennessee. The information contained herein is for informational purposes only and should not be construed as legal or tax advice. The transmission or receipt of any information on this website is not intended to, nor does it create, an attorney-client relationship. If you have any questions, or would like to set up a consultation to discuss your case, please contact us at <a class="underline hover:text-white" href={`mailto:${site.email}`}>{site.email}</a>.
+      </p>
+      <p>© {year} Douglass &amp; Runger, Attorneys at Law. All Rights Reserved. Built by <a class="underline hover:text-white" href="https://creatingvaluellc.com">Creating Value LLC</a>.</p>
+    </div>
+  </div>
+</footer>

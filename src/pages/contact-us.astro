@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import ContactForm from '../components/ContactForm.astro';
+import AttorneyCard from '../components/AttorneyCard.astro';
+import { site } from '../data/site';
+const mapQ = encodeURIComponent(`${site.address.street}, ${site.address.city}, ${site.address.state} ${site.address.zip}`);
+---
+<Base
+  title="Contact Us | Memphis Adoption Attorneys"
+  description="Contact Memphis Adoption Attorneys at 2820 Summer Oaks Drive, Ste. C, Bartlett, TN 38134. Call (901) 480-4156. Open Monday–Friday 9–5 and Saturday 9–1."
+>
+  <section class="bg-sand">
+    <div class="container-x py-14 sm:py-20">
+      <nav aria-label="Breadcrumb" class="mb-6 text-xs"><a href="/" class="hover:text-brand">Home</a> / <span>Contact</span></nav>
+      <p class="eyebrow">Memphis Adoption Attorneys</p>
+      <h1 class="mt-3 text-4xl font-semibold sm:text-5xl">Contact Us</h1>
+      <p class="mt-5 max-w-2xl text-lg">Call <a class="font-semibold text-brand underline-offset-4 hover:underline" href={site.phoneHref}>{site.phone}</a> to schedule a free consultation, or send us a message below.</p>
+    </div>
+  </section>
+
+  <section class="py-16 sm:py-24">
+    <div class="container-x grid gap-12 lg:grid-cols-12">
+      <div class="rounded-3xl border border-ink/10 bg-white p-6 sm:p-10 lg:col-span-7">
+        <h2 class="text-2xl font-semibold">Send us a message</h2>
+        <div class="mt-6"><ContactForm /></div>
+      </div>
+      <div class="space-y-6 lg:col-span-5">
+        <AttorneyCard />
+        <div class="rounded-2xl border border-ink/10 bg-white p-6">
+          <h2 class="text-xl font-semibold">Office</h2>
+          <address class="mt-3 not-italic leading-relaxed">
+            Memphis Adoption Attorneys<br />
+            {site.address.street}<br />
+            {site.address.city}, {site.address.state} {site.address.zip}
+          </address>
+          <p class="mt-3"><a class="font-semibold text-brand hover:underline" href={site.phoneHref}>{site.phone}</a><br /><a class="text-brand hover:underline" href={`mailto:${site.email}`}>{site.email}</a></p>
+          <a href={site.mapsUrl} class="btn-ghost mt-5">Get directions</a>
+        </div>
+        <div class="rounded-2xl border border-ink/10 bg-white p-6">
+          <h2 class="text-xl font-semibold">Hours of Operation</h2>
+          <table class="mt-3 w-full text-sm">
+            <tbody class="divide-y divide-ink/10">
+              {site.hours.map((h) => (
+                <tr><th scope="row" class="py-2 text-left font-medium text-ink">{h.day}</th><td class="py-2 text-right">{h.label}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="container-x mt-12">
+      <iframe
+        title="Map to Memphis Adoption Attorneys"
+        src={`https://www.google.com/maps?q=${mapQ}&output=embed`}
+        class="h-80 w-full rounded-3xl border-0"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+    </div>
+  </section>
+</Base>
