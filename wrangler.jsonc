@@ -3,6 +3,10 @@
   "name": "memphisadoptionattorney",
   "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
+  // Review copy. Swap for memphisadoptionattorney.com (+ www) at launch.
+  "routes": [{ "pattern": "memphisadoption.creatingvaluellc.com", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
